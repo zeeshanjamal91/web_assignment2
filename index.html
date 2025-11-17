@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pet Food Categories | Dog & Cat Food</title>
+
+    <meta name="description"
+        content="Single Page Application showing dog and cat food categories with SEO optimized structure." />
+    <meta name="keywords" content="dog food, cat food, pet food, SPA, SEO" />
+
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #f7f7f7;
+        }
+
+        header {
+            background: #2b72d6;
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+
+        main {
+            padding: 20px;
+        }
+
+        section {
+            background: white;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+        }
+
+        input {
+            width: 250px;
+            padding: 8px;
+            margin: 5px 0;
+        }
+
+        button {
+            padding: 8px 15px;
+            cursor: pointer;
+            background: #2b72d6;
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- SEO Friendly Header -->
+    <header>
+        <h1>Pet Food Categories</h1>
+    </header>
+
+    <main>
+
+        <!-- SPA Content -->
+        <section id="dog-food">
+            <h2>Dog Food</h2>
+            <p>High quality food options for dogs of all breeds.</p>
+        </section>
+
+        <section id="cat-food">
+            <h2>Cat Food</h2>
+            <p>Nutritious and healthy food categories for cats.</p>
+        </section>
+
+        <!-- Inputs for Q2/Q3 -->
+        <section>
+            <h3>Enter Your Details</h3>
+
+            <input type="text" id="firstName" placeholder="First Name" /><br>
+            <input type="text" id="UserEmail" placeholder="Email" /><br><br>
+
+            <button onclick="vanillaJS()">Alert Using Vanilla JS</button>
+            <button onclick="jQueryJS()">Alert Using jQuery</button>
+        </section>
+
+        <!-- AJAX Example -->
+        <section>
+            <h3>jQuery AJAX Example</h3>
+            <button onclick="submitData()">Submit Data</button>
+        </section>
+
+        <!-- Q5 -->
+        <section>
+            <h3>JWT (JSON Web Token)</h3>
+            <p>
+                A JWT is a secure token used for authentication. It contains a header, payload,
+                and signature and is commonly used in modern web applications for login systems
+                and securing APIs.
+            </p>
+
+            <h3>Bootstrap Grid System</h3>
+            <p>
+                Bootstrap uses a 12-column grid system that adapts to screen sizes. It uses rows,
+                columns, and responsive breakpoints like col-sm-, col-md-, col-lg- and more.
+            </p>
+        </section>
+
+    </main>
+
+    <script>
+        // Q2: Vanilla JavaScript
+        function vanillaJS() {
+            let first = document.getElementById("firstName").value;
+            let email = document.getElementById("UserEmail").value;
+            alert("Vanilla JS:\nName: " + first + "\nEmail: " + email);
+        }
+
+        // Q3: jQuery
+        function jQueryJS() {
+            let first = $("#firstName").val();
+            let email = $("#UserEmail").val();
+            alert("jQuery:\nName: " + first + "\nEmail: " + email);
+        }
+
+        // Q4: jQuery AJAX
+        function submitData() {
+            let first = $("#firstName").val();
+            let email = $("#UserEmail").val();
+
+            $.ajax({
+                url: "/submitData",
+                method: "POST",
+                data: {
+                    firstName: first,
+                    userEmail: email
+                },
+                success: function (res) {
+                    alert("Data submitted successfully!");
+                },
+                error: function () {
+                    alert("Error submitting data.");
+                }
+            });
+        }
+    </script>
+
+</body>
+
+</html>
